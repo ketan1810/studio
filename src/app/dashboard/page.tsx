@@ -1,11 +1,14 @@
+'use client';
+
+import { useAppContext } from '@/context/app-context';
 import { OverviewCards } from '@/components/dashboard/overview-cards';
 import { SpendingChart } from '@/components/dashboard/spending-chart';
 import { CategoryPieChart } from '@/components/dashboard/category-pie-chart';
 import { RecentTransactions } from '@/components/dashboard/recent-transactions';
 import { BudgetProgress } from '@/components/dashboard/budget-progress';
-import { transactions, categories, budgets } from '@/lib/data';
 
 export default function DashboardPage() {
+  const { transactions, categories, budgets } = useAppContext();
   const totalIncome = transactions.filter(t => t.type === 'income').reduce((acc, t) => acc + t.amount, 0);
   const totalExpenses = transactions.filter(t => t.type === 'expense').reduce((acc, t) => acc + t.amount, 0);
 

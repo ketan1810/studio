@@ -9,12 +9,11 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { getCategorySuggestion } from "@/lib/actions"
-import { Wand2, Loader2, Plus, Sparkles } from "lucide-react"
+import { Loader2, Plus, Sparkles } from "lucide-react"
 import { Badge } from "../ui/badge"
 import type { Category } from "@/lib/types"
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "../ui/form"
 import { RadioGroup, RadioGroupItem } from "../ui/radio-group"
-import { useToast } from "@/hooks/use-toast"
 
 const transactionSchema = z.object({
     description: z.string().min(3, "Description must be at least 3 characters"),
@@ -26,11 +25,10 @@ const transactionSchema = z.object({
 
 type TransactionFormData = z.infer<typeof transactionSchema>
 
-export function AddTransactionDialog({ categories }: { categories: Category[] }) {
+export function AddTransactionDialog({ categories, onAddTransaction }: { categories: Category[], onAddTransaction: (data: TransactionFormData) => void }) {
     const [open, setOpen] = useState(false)
     const [suggestion, setSuggestion] = useState<string | null>(null)
     const [isSuggesting, startSuggestionTransition] = useTransition()
-    const { toast } = useToast()
 
     const form = useForm<TransactionFormData>({
         resolver: zodResolver(transactionSchema),
@@ -75,11 +73,7 @@ export function AddTransactionDialog({ categories }: { categories: Category[] })
     }
 
     const onSubmit = (data: TransactionFormData) => {
-        console.log("New transaction:", data)
-        toast({
-          title: "Transaction added",
-          description: `${data.description} for $${data.amount} has been added.`,
-        })
+        onAddTransaction(data)
         form.reset()
         setOpen(false)
     }

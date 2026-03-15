@@ -1,10 +1,11 @@
+'use client';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
-import { budgets, transactions, categories } from "@/lib/data";
 import type { Budget, Transaction, Category } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Plus } from "lucide-react";
+import { useAppContext } from "@/context/app-context";
 
 function BudgetCard({ budget, spent, progress, categoryName, remaining }: { budget: Budget, spent: number, progress: number, categoryName: string, remaining: number }) {
     return (
@@ -33,6 +34,7 @@ function BudgetCard({ budget, spent, progress, categoryName, remaining }: { budg
 }
 
 export default function BudgetsPage() {
+    const { budgets, transactions, categories } = useAppContext();
     const budgetDetails = budgets.map(budget => {
         const spent = transactions
             .filter(t => t.categoryId === budget.categoryId && t.type === 'expense')
