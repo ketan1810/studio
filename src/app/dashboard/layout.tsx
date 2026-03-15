@@ -8,6 +8,7 @@ import {
   User,
   Settings,
   LogOut,
+  CircleDollarSign,
 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 
