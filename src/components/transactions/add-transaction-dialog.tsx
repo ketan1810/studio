@@ -1,5 +1,5 @@
 "use client"
-import { useState, useTransition, useEffect } from "react"
+import { useState, useTransition, useEffect, useCallback } from "react"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
@@ -43,17 +43,7 @@ export function AddTransactionDialog({ categories, onAddTransaction }: { categor
 
     const description = form.watch("description")
 
-    useEffect(() => {
-        if (description.length > 2) {
-            const timer = setTimeout(() => {
-                handleSuggestion();
-            }, 500); // Debounce
-            return () => clearTimeout(timer);
-        }
-    }, [description]);
-
-
-    const handleSuggestion = () => {
+    const handleSuggestion = useCallback(() => {
         if (!description) return;
         startSuggestionTransition(async () => {
             const result = await getCategorySuggestion(description);
@@ -63,7 +53,17 @@ export function AddTransactionDialog({ categories, onAddTransaction }: { categor
                 setSuggestion(null)
             }
         });
-    }
+    }, [description, startSuggestionTransition])
+
+    useEffect(() => {
+        if (description.length > 2) {
+            const timer = setTimeout(() => {
+                handleSuggestion();
+            }, 500); // Debounce
+            return () => clearTimeout(timer);
+        }
+    }, [description, handleSuggestion]);
+
 
     const applySuggestion = () => {
         if(suggestion) {

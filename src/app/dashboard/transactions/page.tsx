@@ -3,12 +3,13 @@ import { useAppContext } from '@/context/app-context';
 import { TransactionsTable } from "@/components/transactions/transactions-table"
 import { AddTransactionDialog } from "@/components/transactions/add-transaction-dialog"
 import { useToast } from '@/hooks/use-toast';
+import type { Transaction } from '@/lib/types';
 
 export default function TransactionsPage() {
     const { transactions, categories, addTransaction, deleteTransaction } = useAppContext();
     const { toast } = useToast();
 
-    const handleAddTransactionWithToast = (data: any) => {
+    const handleAddTransactionWithToast = (data: Omit<Transaction, 'id'>) => {
         addTransaction(data);
         toast({
             title: "Transaction added",

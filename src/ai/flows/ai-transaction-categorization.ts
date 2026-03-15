@@ -79,10 +79,7 @@ Category: {{{category}}}
 {{/each}}
 {{/if}}
 
-Based on the transaction description and the provided categories (and historical data if available), please suggest the most relevant spending category from the 'existingCategories' list. If you are very confident, you may also provide a confidence score between 0 and 1.
-
-Your response MUST be a JSON object conforming to the following schema:
-${JSON.stringify(SuggestTransactionCategoryOutputSchema.shape, null, 2)}`,
+Based on the transaction description and the provided categories (and historical data if available), please suggest the most relevant spending category from the 'existingCategories' list. If you are very confident, you may also provide a confidence score between 0 and 1.`,
 });
 
 const suggestTransactionCategoryFlow = ai.defineFlow(

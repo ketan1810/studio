@@ -13,7 +13,7 @@ function BudgetCard({ budget, spent, progress, categoryName, remaining }: { budg
             <CardHeader>
                 <CardTitle className="capitalize">{categoryName}</CardTitle>
                 <CardDescription>
-                    {budget.remaining >= 0 
+                    {remaining >= 0 
                         ? `$${remaining.toLocaleString('en-US', { minimumFractionDigits: 2 })} remaining` 
                         : `$${Math.abs(remaining).toLocaleString('en-US', { minimumFractionDigits: 2 })} over budget`}
                 </CardDescription>
